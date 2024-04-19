@@ -10,8 +10,9 @@ It should look something like this:
 ![image](https://github.com/InsertSoda/CraterChat/assets/72355883/87179b8d-dd74-4099-9124-524bf1010c10)
 
 Now we can add our own command! We'll be creating a Ping command that writes `Ping!` into the chat.
-1. Create a class implementing the `Command` interface (make sure you implement the Command interface from CraterChat and not from Brigadier)
-2. Implement the methods `register(LiteralArgumentBuilder<CommandSource> literalArgumentBuilder)`, `getDescription()`, `getName()`
+
+4. Create a class implementing the `Command` interface (make sure you implement the Command interface from CraterChat and not from Brigadier)
+5. Implement the methods `register(LiteralArgumentBuilder<CommandSource> literalArgumentBuilder)`, `getDescription()`, `getName()`
 
 `register` returns nothing, `getDescription` and `getName` return strings.
 
@@ -19,7 +20,7 @@ The name you put into getName() is the name you also write in the chat to execut
 
 The description you put into getDescription() will be shown with the `/help` command. We will be returning "A ping command!" in it.
 
-3. Writing the command code:
+6. Writing the command code:
 The `register` method has one parameter: the `LiteralArgumentBuilder`, which is where we will be building our command on.
 The `LiteralArgumentBuilder` is from Brigadier and you may use any Brigadier-related methods on it such as `.executes()` which we can use to define what code will run when the command is run:
 
@@ -31,11 +32,11 @@ literalArgumentBuilder.executes(context -> {
 });
 ```
 
-4. Register the command by going back into the code of your plugin entrypoint class and making `register()` return a list containing the `Class` object of the ping command we just created:
+7. Register the command by going back into the code of your plugin entrypoint class and making `register()` return a list containing the `Class` object of the ping command we just created:
 
 ![image](https://github.com/InsertSoda/CraterChat/assets/72355883/14f7409e-8fab-425d-a60e-0fa5da3ebc86)
 
-5. Start up the game and test it out!
+8. Start up the game and test it out!
 
 Open the chat with `t` and type in `/ping`!
 
